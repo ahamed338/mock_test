@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC & RRB Mock Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            animation: fadeInScale 0.6s ease-out 0.2s backwards;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .exam-info {
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .exam-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .start-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            position: relative;
+        }
+
+        .start-btn:disabled::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            right: 20px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Quiz Screen */
+        .quiz-screen {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .progress-bar-container {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .question-counter {
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .timer {
+            color: var(--secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+        }
+
+        .timer.warning {
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(37, 99, 235, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .question-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .subject-tag {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--secondary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .options-container {
+            margin-top: 30px;
+        }
+
+        .option {
+            background: rgba(37, 99, 235, 0.05);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: rgba(37, 99, 235, 0.15);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .option-label {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--secondary), #ea580c);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 30px;
+            float: right;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.4);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        .results-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .results-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--success), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-display {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .score-number {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--success);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+
+        .score-label {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: rgba(37, 99, 235, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 5px;
+        }
+
+        .stat-value.correct {
+            color: var(--success);
+        }
+
+        .stat-value.incorrect {
+            color: var(--danger);
+        }
+
+        .stat-value.unanswered {
+            color: var(--text-secondary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .performance-text {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .welcome-screen {
+                padding: 40px 20px;
+            }
+
+            .question-card {
+                padding: 25px;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .score-number {
+                font-size: 3.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SSC & RRB Mock Test</h1>
+            <p>Prepare for Your Success</p>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <h2>Welcome to the Mock Test</h2>
+            <div class="exam-info">
+                <h3>Test Details</h3>
+                <ul class="info-list">
+                    <li>
+                        <span class="info-label">Total Questions</span>
+                        <span class="info-value">15</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Time per Question</span>
+                        <span class="info-value">30 seconds</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Subjects Covered</span>
+                        <span class="info-value">GK, Math, Reasoning, English</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Marking Scheme</span>
+                        <span class="info-value">+1 for Correct, -0.33 for Wrong</span>
+                    </li>
+                </ul>
+            </div>
+            <p style="color: var(--text-secondary); margin: 20px 0;">
+                Each question will automatically move to the next after the time runs out. 
+                Your final score will be displayed at the end.
+            </p>
+            <p style="color: var(--danger); margin: 10px 0; font-weight: 600; background: rgba(239, 68, 68, 0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                ⚠️ Negative Marking: Wrong answers carry -0.33 marks (1/3 deduction). Unanswered questions carry no penalty.
+            </p>
+            <p style="color: var(--secondary); margin: 10px 0; font-weight: 600;">
+                🔀 Questions are randomly selected from our question bank - every test is different!
+            </p>
+            <button class="start-btn" onclick="startTest()">Start Test</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="progress-bar-container">
+                <div class="progress-info">
+                    <div class="question-counter" id="questionCounter">Question 1 of 15</div>
+                    <div class="timer" id="timer">30s</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="subject-tag" id="subjectTag">General Knowledge</div>
+                    <div class="question-text" id="questionText"></div>
+                </div>
+
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically inserted -->
+                </div>
+
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="results-card">
+                <div class="results-header">
+                    <h2>Test Completed!</h2>
+                    <p style="color: var(--text-secondary); margin-top: 10px;">Here's how you performed</p>
+                </div>
+
+                <div class="score-display">
+                    <div class="score-number" id="finalScore">0/15</div>
+                    <div class="score-label">Your Score</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value correct" id="correctCount">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value incorrect" id="incorrectCount">0</div>
+                        <div class="stat-label">Incorrect Answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value unanswered" id="unansweredCount">0</div>
+                        <div class="stat-label">Unanswered</div>
+                    </div>
+                </div>
+
+                <p class="performance-text" id="performanceText"></p>
+
+                <button class="restart-btn" onclick="restartTest()">Take Test Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamic question generation state
+        let questions = [];
+        let currentQuestion = 0;
+        let selectedAnswer = null;
+        let userAnswers = [];
+        let timeLeft = 30;
+        let timerInterval;
+        let isGenerating = false;
+
+        // Subjects for SSC & RRB exams
+        const subjects = ["General Knowledge", "Mathematics", "Reasoning", "English"];
+        const totalQuestions = 15;
+
+        // Comprehensive Question Bank - randomly select from these each time
+        const questionBank = {
+            "General Knowledge": [
+                {
+                    question: "Who is known as the 'Father of the Indian Constitution'?",
+                    options: ["Mahatma Gandhi", "B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"],
+                    correct: 1
+                },
+                {
+                    question: "In which year did India gain independence?",
+                    options: ["1945", "1946", "1947", "1948"],
+                    correct: 2
+                },
+                {
+                    question: "What is the capital of Australia?",
+                    options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+                    correct: 2
+                },
+                {
+                    question: "Which planet is known as the Red Planet?",
+                    options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                    correct: 1
+                },
+                {
+                    question: "Who was the first Governor-General of independent India?",
+                    options: ["Lord Mountbatten", "C. Rajagopalachari", "Dr. Rajendra Prasad", "Jawaharlal Nehru"],
+                    correct: 0
+                },
+                {
+                    question: "Which is the longest river in India?",
+                    options: ["Yamuna", "Godavari", "Ganga", "Brahmaputra"],
+                    correct: 2
+                },
+                {
+                    question: "What is the chemical formula of common salt?",
+                    options: ["NaCl", "KCl", "CaCO3", "NaHCO3"],
+                    correct: 0
+                },
+                {
+                    question: "In which year was the Right to Information Act enacted in India?",
+                    options: ["2003", "2005", "2007", "2009"],
+                    correct: 1
+                },
+                {
+                    question: "Mount Everest is located in which mountain range?",
+                    options: ["Karakoram", "Himalayas", "Aravalli", "Western Ghats"],
+                    correct: 1
+                },
+                {
+                    question: "Who invented the telephone?",
+                    options: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"],
+                    correct: 1
+                }
+            ],
+            "Mathematics": [
+                {
+                    question: "What is 15% of 200?",
+                    options: ["25", "30", "35", "40"],
+                    correct: 1
+                },
+                {
+                    question: "If a train travels 60 km in 45 minutes, what is its speed in km/h?",
+                    options: ["70 km/h", "75 km/h", "80 km/h", "85 km/h"],
+                    correct: 2
+                },
+                {
+                    question: "What is the value of √144?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2
+                },
+                {
+                    question: "What is 25% of 80?",
+                    options: ["15", "20", "25", "30"],
+                    correct: 1
+                },
+                {
+                    question: "If the cost price of 12 pens is equal to the selling price of 10 pens, what is the profit percentage?",
+                    options: ["20%", "25%", "16.67%", "10%"],
+                    correct: 0
+                },
+                {
+                    question: "A train travels 360 km at uniform speed. If speed was 5 km/h more, it would take 1 hour less. What is the original speed?",
+                    options: ["30 km/h", "40 km/h", "45 km/h", "36 km/h"],
+                    correct: 1
+                },
+                {
+                    question: "What is 15% of 240 plus 25% of 160?",
+                    options: ["72", "76", "80", "84"],
+                    correct: 1
+                },
+                {
+                    question: "If x + 1/x = 5, then what is the value of x² + 1/x²?",
+                    options: ["23", "25", "27", "21"],
+                    correct: 0
+                },
+                {
+                    question: "The average of 5 numbers is 27. If one number is excluded, average becomes 25. What is the excluded number?",
+                    options: ["35", "40", "45", "30"],
+                    correct: 0
+                },
+                {
+                    question: "A sum of money doubles itself in 8 years at simple interest. In how many years will it triple?",
+                    options: ["12 years", "16 years", "20 years", "24 years"],
+                    correct: 1
+                }
+            ],
+            "Reasoning": [
+                {
+                    question: "Find the odd one out: 2, 5, 10, 17, 26, 37",
+                    options: ["2", "5", "10", "26"],
+                    correct: 2
+                },
+                {
+                    question: "Complete the series: 5, 10, 20, 40, ?",
+                    options: ["60", "70", "80", "90"],
+                    correct: 2
+                },
+                {
+                    question: "If BOOK is coded as CPPL, how is WORD coded?",
+                    options: ["XPSE", "XNQC", "WNRD", "XPRE"],
+                    correct: 3
+                },
+                {
+                    question: "If all roses are flowers and some flowers are red, which is definitely true?",
+                    options: ["All roses are red", "Some roses are red", "Some flowers are roses", "All red things are flowers"],
+                    correct: 2
+                },
+                {
+                    question: "Find the odd one out: 3, 5, 11, 14, 17, 21",
+                    options: ["21", "14", "3", "5"],
+                    correct: 1
+                },
+                {
+                    question: "If CLOCK is coded as KCOLC, how is WORLD coded?",
+                    options: ["DLROW", "ROWDL", "OLDWR", "WRLOD"],
+                    correct: 0
+                },
+                {
+                    question: "Complete the series: 2, 6, 12, 20, 30, ?",
+                    options: ["40", "42", "44", "38"],
+                    correct: 1
+                },
+                {
+                    question: "A man says 'She is the daughter of my grandfather's only son.' How is the woman related to him?",
+                    options: ["Sister", "Daughter", "Mother", "Niece"],
+                    correct: 0
+                },
+                {
+                    question: "In a code, DELHI is written as CCIDD. How is BOMBAY written?",
+                    options: ["ANCAZX", "ANLAZX", "ANKAZX", "ANLBZX"],
+                    correct: 1
+                },
+                {
+                    question: "Complete: ACE, FHJ, KMO, ?",
+                    options: ["PRT", "QSU", "PRS", "QRT"],
+                    correct: 0
+                }
+            ],
+            "English": [
+                {
+                    question: "Choose the correct synonym for 'Abundant':",
+                    options: ["Scarce", "Plentiful", "Limited", "Rare"],
+                    correct: 1
+                },
+                {
+                    question: "Identify the antonym of 'Ancient':",
+                    options: ["Old", "Modern", "Historic", "Traditional"],
+                    correct: 1
+                },
+                {
+                    question: "Choose the correctly spelled word:",
+                    options: ["Occassion", "Occasion", "Ocasion", "Ocassion"],
+                    correct: 1
+                },
+                {
+                    question: "Choose the correct synonym of 'ABUNDANT':",
+                    options: ["Scarce", "Plentiful", "Meager", "Insufficient"],
+                    correct: 1
+                },
+                {
+                    question: "Fill in the blank: Neither the students nor the teacher _____ present.",
+                    options: ["were", "was", "are", "is"],
+                    correct: 1
+                },
+                {
+                    question: "Choose the antonym of 'Artificial':",
+                    options: ["Natural", "Synthetic", "Fake", "Man-made"],
+                    correct: 0
+                },
+                {
+                    question: "Identify the correctly spelled word:",
+                    options: ["Accomodate", "Accommodate", "Acommodate", "Acomodate"],
+                    correct: 1
+                },
+                {
+                    question: "The meeting has been _____ to next week.",
+                    options: ["postponed", "preponed", "cancelled", "advanced"],
+                    correct: 0
+                },
+                {
+                    question: "Choose synonym for 'Enormous':",
+                    options: ["Tiny", "Huge", "Small", "Moderate"],
+                    correct: 1
+                },
+                {
+                    question: "She is senior _____ me by two years.",
+                    options: ["than", "from", "to", "by"],
+                    correct: 2
+                }
+            ]
+        };
+
+        // Generate questions by randomly selecting from the bank
+        function generateQuestions() {
+            isGenerating = true;
+            const startBtn = document.querySelector('.start-btn');
+            startBtn.disabled = true;
+            startBtn.textContent = 'Generating Questions...';
+            
+            try {
+                questions = [];
+                
+                // Select questions from each subject
+                const distribution = {
+                    "General Knowledge": 4,
+                    "Mathematics": 4,
+                    "Reasoning": 4,
+                    "English": 3
+                };
+                
+                for (const [subject, count] of Object.entries(distribution)) {
+                    const subjectQuestions = questionBank[subject];
+                    const shuffled = [...subjectQuestions].sort(() => Math.random() - 0.5);
+                    const selected = shuffled.slice(0, count);
+                    
+                    selected.forEach(q => {
+                        questions.push({
+                            subject: subject,
+                            question: q.question,
+                            options: q.options,
+                            correct: q.correct
+                        });
+                    });
+                }
+                
+                // Shuffle all questions
+                questions = questions.sort(() => Math.random() - 0.5);
+                
+                console.log('Generated questions:', questions.length);
+                
+                startBtn.textContent = 'Start Test';
+                startBtn.disabled = false;
+                isGenerating = false;
+                return true;
+                
+            } catch (error) {
+                console.error('Error generating questions:', error);
+                startBtn.textContent = 'Try Again';
+                startBtn.disabled = false;
+                isGenerating = false;
+                alert('Failed to generate questions. Please try again.');
+                return false;
+            }
+        }
+
+        function startTest() {
+            // Generate questions if not already generated
+            if (questions.length === 0) {
+                const success = generateQuestions();
+                if (!success) return;
+            }
+            
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            currentQuestion = 0;
+            userAnswers = [];
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            selectedAnswer = null;
+
+            // Update progress
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Update question
+            document.getElementById('subjectTag').textContent = question.subject;
+            document.getElementById('questionText').textContent = question.question;
+
+            // Update options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(index);
+                optionDiv.innerHTML = `
+                    <div class="option-label">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Reset timer
+            timeLeft = 30;
+            updateTimer();
+        }
+
+        function selectOption(index) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add selection to clicked option
+            document.querySelectorAll('.option')[index].classList.add('selected');
+            selectedAnswer = index;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+
+                if (timeLeft <= 0) {
+                    autoMoveNext();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = timeLeft + 's';
+
+            if (timeLeft <= 5) {
+                timerElement.classList.add('warning');
+            } else {
+                timerElement.classList.remove('warning');
+            }
+        }
+
+        function autoMoveNext() {
+            userAnswers.push(selectedAnswer);
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+                startTimer();
+            } else {
+                showResults();
+            }
+        }
+
+        function nextQuestion() {
+            clearInterval(timerInterval);
+            autoMoveNext();
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unanswered++;
+                } else if (answer === questions[index].correct) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            // Calculate score with negative marking
+            // +1 for correct, -0.33 (1/3) for incorrect, 0 for unanswered
+            const totalScore = correct - (incorrect * 0.33);
+            const maxScore = questions.length;
+
+            document.getElementById('finalScore').textContent = `${totalScore.toFixed(2)}/${maxScore}`;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('unansweredCount').textContent = unanswered;
+
+            // Performance message based on net score
+            const percentage = (totalScore / questions.length) * 100;
+            let message = '';
+
+            if (percentage >= 80) {
+                message = '🎉 Outstanding! You have excellent preparation!';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! Keep practicing to improve further.';
+            } else if (percentage >= 40) {
+                message = '📚 Fair attempt! Focus on weak areas and practice more.';
+            } else if (percentage >= 0) {
+                message = '💪 Don\'t give up! Review the concepts and try again.';
+            } else {
+                message = '⚠️ Negative score! Be more selective - only attempt questions you\'re confident about.';
+            }
+
+            document.getElementById('performanceText').textContent = message;
+            
+            // Add breakdown message
+            const breakdownText = document.createElement('p');
+            breakdownText.style.cssText = 'color: var(--text-secondary); margin-top: 15px; font-size: 0.95rem;';
+            breakdownText.innerHTML = `Score Calculation: ${correct} correct (+${correct}) - ${incorrect} wrong (-${(incorrect * 0.33).toFixed(2)}) = <strong style="color: var(--primary);">${totalScore.toFixed(2)}</strong>`;
+            document.getElementById('performanceText').after(breakdownText);
+        }
+
+        function restartTest() {
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            currentQuestion = 0;
+            userAnswers = [];
+            selectedAnswer = null;
+            
+            // Clear questions to force regeneration
+            questions = [];
+            
+            // Remove any breakdown text if it exists
+            const breakdownElements = document.querySelectorAll('[style*="Score Calculation"]');
+            breakdownElements.forEach(el => el.remove());
+        }
+    </script>
+</body>
+</html>

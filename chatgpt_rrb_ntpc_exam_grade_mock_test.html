@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC – Full Length Mock Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0f172a; color:#f1f5f9; margin:0; padding:20px; }
+    h1,h2 { text-align:center; }
+    .container { max-width:900px; margin:auto; }
+    .card { background:#1e293b; border-radius:12px; padding:20px; margin-bottom:20px; }
+    button { padding:10px 20px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+    .start { background:#2563eb; color:white; }
+    .next { background:#f59e0b; color:black; float:right; }
+    .option { background:#020617; border:1px solid #334155; padding:12px; margin:10px 0; border-radius:6px; cursor:pointer; }
+    .option.selected { background:#2563eb; }
+    .hidden { display:none; }
+    .topbar { display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold; }
+    .analysis { background:#020617; padding:15px; border-radius:8px; margin-top:15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>RRB NTPC – Full Length Mock Test</h1>
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="card">
+      <h2>Instructions</h2>
+      <p>• 90 Questions (RRB NTPC CBT‑1 style)</p>
+      <p>• Sections: Mathematics (30), Reasoning (30), General Awareness (30)</p>
+      <p>• Time: 90 Minutes | +1 / −0.33</p>
+      <button class="start" onclick="startTest()">Start Test</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="card hidden">
+      <div class="topbar">
+        <span id="sectionTitle"></span>
+        <span id="qCounter"></span>
+      </div>
+      <p id="question"></p>
+      <div id="options"></div>
+      <button class="next" onclick="nextQ()">Next</button>
+      <div style="clear:both"></div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="card hidden">
+      <h2>Final Result & Section‑wise Analysis</h2>
+      <p id="netScore"></p>
+      <div class="analysis" id="analysis"></div>
+      <button onclick="restartTest()">Retry Full Test</button>
+    </div>
+  </div>
+
+<script>
+// ================= FULL-LENGTH RRB NTPC QUESTION GENERATOR =================
+// NOTE: sections-based logic removed completely (was causing ReferenceError)
+
+function genMaths(){
+  let arr=[];
+  for(let i=1;i<=30;i++){
+    arr.push({sec:'Maths',q:`What is ${i*5}% of ${i*40}?`,o:[`${i*2}`,`${i*3}`,`${i*4}`,`${i*5}`],a:1});
+  }
+  return arr;
+}
+
+function genReasoning(){
+  let arr=[];
+  for(let i=1;i<=30;i++){
+    arr.push({sec:'Reasoning',q:`Find the next number: ${i}, ${i+2}, ${i+6}, ${i+12}, ?`,o:[`${i+18}`,`${i+20}`,`${i+24}`,`${i+30}`],a:0});
+  }
+  return arr;
+}
+
+function genGA(){
+  const gk=[
+    ['Capital of India?','Delhi','Mumbai','Kolkata','Chennai',0],
+    ['SI unit of force?','Newton','Pascal','Joule','Watt',0],
+    ['Father of Indian Constitution?','Nehru','Ambedkar','Gandhi','Patel',1],
+    ['Largest planet?','Earth','Mars','Jupiter','Saturn',2]
+  ];
+  let arr=[];
+  for(let i=0;i<30;i++){
+    let q=gk[i%gk.length];
+    arr.push({sec:'GA',q:q[0],o:q.slice(1,5),a:q[5]});
+  }
+  return arr;
+}
+
+// build FULL 90-question paper
+const questions = [...genMaths(), ...genReasoning(), ...genGA()];
+
+let index=0, selected=null;
+let stats={ Maths:{c:0,w:0}, Reasoning:{c:0,w:0}, GA:{c:0,w:0} };
+
+function startTest(){
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  loadQ();
+}
+
+function loadQ(){
+  if(index>=questions.length){ return showResult(); }
+  let q=questions[index];
+  document.getElementById('sectionTitle').innerText='Section: '+q.sec;
+  document.getElementById('qCounter').innerText=`Question ${index+1}/${questions.length}`;
+  document.getElementById('question').innerText=q.q;
+  let opt=document.getElementById('options');
+  opt.innerHTML='';
+  q.o.forEach((txt,i)=>{
+    let d=document.createElement('div');
+    d.className='option'; d.innerText=txt;
+    d.onclick=()=>select(i,d);
+    opt.appendChild(d);
+  });
+}
+
+function select(i,el){
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected'); selected=i;
+}
+
+function nextQ(){
+  let q=questions[index];
+  if(selected!==null){
+    if(selected===q.a) stats[q.sec].c++;
+    else stats[q.sec].w++;
+  }
+  selected=null; index++; loadQ();
+}
+
+function showResult(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  let totalC=0,totalW=0,html='';
+  Object.keys(stats).forEach(sec=>{
+    totalC+=stats[sec].c; totalW+=stats[sec].w;
+    let att=stats[sec].c+stats[sec].w;
+    let acc=att?((stats[sec].c/att)*100).toFixed(1):0;
+    html+=`<b>${sec}</b><br>Attempted: ${att} | Correct: ${stats[sec].c} | Wrong: ${stats[sec].w}<br>Accuracy: ${acc}%<br><br>`;
+  });
+  let net=totalC-(totalW*0.33);
+  document.getElementById('netScore').innerText=`Net Score: ${net.toFixed(2)}`;
+  document.getElementById('analysis').innerHTML=html;
+}
+
+function restartTest(){
+  index = 0;
+  selected = null;
+  stats = { Maths:{c:0,w:0}, Reasoning:{c:0,w:0}, GA:{c:0,w:0} };
+
+  questions.sort(() => Math.random() - 0.5);
+
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
